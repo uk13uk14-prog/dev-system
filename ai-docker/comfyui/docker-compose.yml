@@ -1,0 +1,19 @@
+services:
+  comfyui:
+    image: pytorch/pytorch:2.1.0-cuda12.1-cudnn8-runtime
+    container_name: comfyui
+    restart: always
+
+    network_mode: host
+
+    volumes:
+      - /home/agent_worker/下载/ComfyUI-master:/workspace
+
+    working_dir: /workspace
+
+    command: >
+      bash -c "
+      python main.py --listen 0.0.0.0 --port 8188
+      "
+
+    runtime: nvidia
